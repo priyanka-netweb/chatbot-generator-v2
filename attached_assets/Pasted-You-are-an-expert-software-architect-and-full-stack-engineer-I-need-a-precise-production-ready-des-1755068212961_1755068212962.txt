@@ -1,0 +1,121 @@
+You are an expert software architect and full-stack engineer. I need a precise, production-ready design and implementation plan for an AI Agent platform (think chatbase.co) that lets companies create custom AI Agents trained on their data.
+ 
+Stack requirements:
+
+- Frontend: React (modern structure; components, hooks, TypeScript encouraged)
+
+- Backend: FastAPI (Python)
+
+- Agent microservice / orchestration: LangChain-based service(s)
+
+- Vector DB: ChromaDB
+
+- SQL DB: PostgreSQL for user accounts, tenant metadata, and logs/interactions
+
+- Message queue / background worker: Redis + RQ or Celery (your choice) for async ingestion/training
+
+- Repository structure must be industry-standard and modular. Use clear layers: routers (HTTP route layer), controllers, services (business logic), repositories (DB access), workers, utils, and tests.
+ 
+High-level functional requirements:
+
+1. Multi-tenant: companies (tenants) create accounts and multiple Agents per company. Strict data isolation by tenant (separate namespace/collection in ChromaDB, tenant_id in Postgres).
+
+2. Data sources supported for Agent knowledge base: Files (.pdf, .doc/.docx, .txt), raw Text (copy/paste/textarea), Website/URL. **No Notion ingestion.**
+
+3. Ingestion pipeline: accept files, text, and URLs; perform pre-processing, PII detection, smart chunking, embedding, index into ChromaDB; store metadata and source provenance in Postgres.
+
+4. RAG strategy: use LangChain to orchestrate retrieval. Primary retrieval = ChromaDB vector search. Add a hybrid BM25 retriever to complement vector results for lexical matching (e.g., use rank_bm25 or integrate Elasticsearch/OpenSearch). Return merged candidate set to reranker if configured.
+
+5. Embedding providers: allow configuration choice (OpenAI, Cohere, etc.) — but default to a well-supported embedding model. Code must be provider-agnostic (pluggable).
+
+6. Smart chunking: sentence-aware chunking with token-aware limits. Default chunk size: 500 tokens with 20% overlap. Use text cleaning, sentence-splitting (nltk/spacy or langchain textsplitters), preserve paragraph boundaries and source pointers. Handle tables/code blocks as atomic chunks if small.
+
+7. Limits & quotas: configurable per-tenant and per-agent — max total documents, max file size (default 100 MB per file), max documents per agent, and reindex rate limits.
+
+8. Incremental indexing: support manual reindex and automated incremental reindex when the same file/url is updated. Maintain versioning for document imports (store checksum/version).
+
+9. Security & privacy: encryption at rest for vector DB metadata and Postgres; short-lived client tokens for embed widgets, tenant isolation, PII detection/redaction option at ingestion, audit logs for deletions. Provide delete/export APIs for GDPR compliance.
+
+10. Provenance & anti-hallucination: every Agent response should optionally include source excerpts (passage text + link or filename + confidence score). Enable an option to require citations by default.
+ 
+**Playground module requirements:**
+
+11. After ingestion/training, users can test their Agent in a Playground interface (React page).
+
+12. Playground should allow:
+
+    - Sending a query and viewing streamed responses in real-time.
+
+    - Viewing the retrieved sources in a side panel (with snippet + link).
+
+    - Editing agent settings in real-time (and saving):
+
+      * AI model (from allowed list)
+
+      * Temperature
+
+      * System prompt
+
+      * Additional instructions (comma-separated or multiline)
+
+      * Max tokens per response
+
+      * Citation requirement toggle
+
+    - All changes saved via backend API to the agent config in Postgres.
+
+13. Backend API for Playground:
+
+    - GET /api/v1/tenants/{tenant_id}/agents/{agent_id}/config — fetch current settings
+
+    - PATCH /api/v1/tenants/{tenant_id}/agents/{agent_id}/config — update settings
+
+    - POST /api/v1/tenants/{tenant_id}/agents/{agent_id}/playground/query — run query against RAG pipeline and return streaming response + provenance
+
+    - Optionally store each Playground query & result for analytics/training feedback (with a “mark as correct/incorrect” flag).
+
+14. WebSocket or SSE for streaming LLM responses to Playground frontend.
+
+15. Store version history of Agent configs and allow rollback to previous settings.
+ 
+Operational & infra:
+
+- Containerized (Docker + docker-compose or Kubernetes). CI pipeline with tests and linting.
+
+- Deployment templates for AWS (ECS/EKS), GCP, or local Docker.
+
+- Observability: instrument endpoints and worker tasks for latency, errors, queue depth, per-tenant throughput. Expose metrics for Prometheus.
+
+- Storage: ChromaDB (per-tenant collection naming conventions), Postgres schemas with tenant_id, optionally separate DB per high-tier tenant.
+ 
+Suggested API endpoints (examples):
+
+- POST /api/v1/tenants — create company
+
+- POST /api/v1/tenants/{tenant_id}/agents — create agent (name, system_prompt, config)
+
+- GET /api/v1/tenants/{tenant_id}/agents — list agents
+
+- POST /api/v1/tenants/{tenant_id}/agents/{agent_id}/ingest — upload files/text/urls
+
+- POST /api/v1/tenants/{tenant_id}/agents/{agent_id}/train — trigger indexing/reindex
+
+- GET /api/v1/tenants/{tenant_id}/agents/{agent_id}/status — training status
+
+- POST /api/v1/tenants/{tenant_id}/agents/{agent_id}/query — query agent
+
+- GET /api/v1/tenants/{tenant_id}/agents/{agent_id}/sources — list indexed sources
+
+- POST /api/v1/tenants/{tenant_id}/agents/{agent_id}/playground/query — query in Playground
+
+- PATCH /api/v1/tenants/{tenant_id}/agents/{agent_id}/config — update agent config
+
+- POST /api/v1/auth/token — issue short-lived embed tokens
+
+- POST /api/v1/webhooks — register webhooks for events
+ 
+Retrieval & ranking details:
+
+- Hybrid retrieval pipeline:
+
+ 
