@@ -156,7 +156,8 @@ export default function CreateAgentModal({ isOpen, onClose, tenantId }: CreateAg
                     <Textarea 
                       placeholder="Describe what this agent will help with..." 
                       rows={3}
-                      {...field} 
+                      {...field}
+                      value={field.value || ""}
                       data-testid="input-agent-description"
                     />
                   </FormControl>
@@ -248,9 +249,9 @@ export default function CreateAgentModal({ isOpen, onClose, tenantId }: CreateAg
                   </Button>
                 </div>
                 
-                {form.watch("urls")?.length > 0 && (
+                {form.watch("urls") && form.watch("urls")!.length > 0 && (
                   <div className="space-y-2 mt-2">
-                    {form.watch("urls")?.map((url, index) => (
+                    {form.watch("urls")!.map((url, index) => (
                       <div key={index} className="flex items-center justify-between bg-slate-50 p-2 rounded">
                         <span className="text-sm text-slate-700">{url}</span>
                         <Button

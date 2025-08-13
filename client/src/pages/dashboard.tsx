@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { type Agent, type AgentStats } from "@shared/schema";
 import Sidebar from "@/components/layout/sidebar";
 import TopBar from "@/components/layout/topbar";
-import AgentStats from "@/components/agent/agent-stats";
+import AgentStatsComponent from "@/components/agent/agent-stats";
 import AgentCard from "@/components/agent/agent-card";
 import CreateAgentModal from "@/components/agent/create-agent-modal";
 import { Input } from "@/components/ui/input";
@@ -40,7 +40,7 @@ export default function Dashboard() {
         <TopBar onCreateAgent={() => setShowCreateModal(true)} />
         
         <div className="flex-1 overflow-auto p-6">
-          {stats && <AgentStats stats={stats} />}
+          {stats && <AgentStatsComponent data={stats} />}
           
           <div className="space-y-6">
             <div className="flex items-center justify-between">

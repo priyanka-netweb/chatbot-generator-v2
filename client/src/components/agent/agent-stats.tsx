@@ -2,10 +2,10 @@ import { type AgentStats } from "@shared/schema";
 import { Bot, Play, MessageSquare, Database } from "lucide-react";
 
 interface AgentStatsProps {
-  stats: AgentStats;
+  data: AgentStats;
 }
 
-export default function AgentStats({ stats }: AgentStatsProps) {
+export default function AgentStats({ data: stats }: AgentStatsProps) {
   const statCards = [
     {
       title: "Total Agents",
