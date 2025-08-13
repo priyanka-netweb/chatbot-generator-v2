@@ -5,7 +5,6 @@ import Sidebar from "@/components/layout/sidebar";
 import TopBar from "@/components/layout/topbar";
 import AgentStatsComponent from "@/components/agent/agent-stats";
 import AgentCard from "@/components/agent/agent-card";
-import CreateAgentModal from "@/components/agent/create-agent-modal";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search } from "lucide-react";
@@ -13,7 +12,6 @@ import { Search } from "lucide-react";
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [showCreateModal, setShowCreateModal] = useState(false);
 
   const tenantId = "tenant-1"; // In a real app, this would come from auth context
 
@@ -37,7 +35,7 @@ export default function Dashboard() {
       <Sidebar />
       
       <main className="flex-1 flex flex-col overflow-hidden">
-        <TopBar onCreateAgent={() => setShowCreateModal(true)} />
+        <TopBar />
         
         <div className="flex-1 overflow-auto p-6">
           {stats && <AgentStatsComponent data={stats} />}
@@ -105,12 +103,6 @@ export default function Dashboard() {
           </div>
         </div>
       </main>
-
-      <CreateAgentModal 
-        isOpen={showCreateModal} 
-        onClose={() => setShowCreateModal(false)}
-        tenantId={tenantId}
-      />
     </div>
   );
 }

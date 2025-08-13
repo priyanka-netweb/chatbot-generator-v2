@@ -6,11 +6,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Playground from "@/pages/playground";
+import CreateAgent from "@/pages/create-agent";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/create-agent" component={CreateAgent} />
       <Route path="/playground/:agentId" component={Playground} />
       <Route component={NotFound} />
     </Switch>

@@ -184,6 +184,7 @@ export class MemStorage implements IStorage {
     const tenant: Tenant = {
       ...insertTenant,
       id,
+      settings: insertTenant.settings ?? {},
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -209,6 +210,8 @@ export class MemStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id,
+      tenantId: insertUser.tenantId ?? null,
+      role: insertUser.role ?? "user",
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -229,6 +232,13 @@ export class MemStorage implements IStorage {
     const agent: Agent = {
       ...insertAgent,
       id,
+      description: insertAgent.description ?? null,
+      model: insertAgent.model ?? "gpt-3.5-turbo",
+      temperature: insertAgent.temperature ?? 70,
+      maxTokens: insertAgent.maxTokens ?? 500,
+      requireCitations: insertAgent.requireCitations ?? true,
+      status: insertAgent.status ?? "inactive",
+      config: insertAgent.config ?? {},
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -267,6 +277,10 @@ export class MemStorage implements IStorage {
     const dataSource: DataSource = {
       ...insertDataSource,
       id,
+      content: insertDataSource.content ?? null,
+      status: insertDataSource.status ?? "pending",
+      metadata: insertDataSource.metadata ?? {},
+      checksum: insertDataSource.checksum ?? null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -293,6 +307,8 @@ export class MemStorage implements IStorage {
     const conversation: Conversation = {
       ...insertConversation,
       id,
+      sources: insertConversation.sources ?? [],
+      feedback: insertConversation.feedback ?? null,
       createdAt: new Date(),
     };
     this.conversations.set(id, conversation);

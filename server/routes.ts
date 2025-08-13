@@ -99,10 +99,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const config: AgentConfig = {
         model: agent.model,
-        temperature: agent.temperature / 100, // Convert back to 0-1 range
-        maxTokens: agent.maxTokens,
+        temperature: (agent.temperature || 70) / 100, // Convert back to 0-1 range
+        maxTokens: agent.maxTokens || 500,
         systemPrompt: agent.systemPrompt,
-        requireCitations: agent.requireCitations,
+        requireCitations: agent.requireCitations || true,
       };
 
       res.json(config);

@@ -1,11 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Bell, Plus } from "lucide-react";
+import { Link } from "wouter";
 
-interface TopBarProps {
-  onCreateAgent: () => void;
-}
-
-export default function TopBar({ onCreateAgent }: TopBarProps) {
+export default function TopBar() {
   return (
     <header className="bg-white border-b border-slate-200 px-6 py-4">
       <div className="flex items-center justify-between">
@@ -25,14 +22,15 @@ export default function TopBar({ onCreateAgent }: TopBarProps) {
             <span className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full"></span>
           </Button>
           
-          <Button 
-            onClick={onCreateAgent}
-            className="bg-primary hover:bg-blue-700 text-white"
-            data-testid="button-create-agent"
-          >
-            <Plus className="mr-2 h-4 w-4" />
-            Create Agent
-          </Button>
+          <Link href="/create-agent">
+            <Button 
+              className="bg-primary hover:bg-blue-700 text-white"
+              data-testid="button-create-agent"
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Create Agent
+            </Button>
+          </Link>
         </div>
       </div>
     </header>
