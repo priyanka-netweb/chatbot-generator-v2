@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(213.8 93.9% 57.8%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 40% 94%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215.4 16.3% 46.9%);
+  --accent: hsl(142.1 76.2% 36.3%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214.3 31.8% 91.4%);
+  --input: hsl(214.3 31.8% 91.4%);
+  --ring: hsl(213.8 93.9% 57.8%);
+  --warning: hsl(41.8 86.1% 49.4%);
+  --warning-foreground: hsl(0 0% 100%);
+  --slate-50: hsl(210 40% 98%);
+  --slate-100: hsl(210 40% 96%);
+  --slate-200: hsl(214.3 31.8% 91.4%);
+  --slate-300: hsl(212.7 26.8% 83.9%);
+  --slate-400: hsl(215.4 16.3% 46.9%);
+  --slate-500: hsl(215.4 16.3% 46.9%);
+  --slate-600: hsl(215.4 16.3% 46.9%);
+  --slate-700: hsl(215.4 16.3% 25.1%);
+  --slate-800: hsl(210 25% 7.8431%);
+  --slate-900: hsl(210 25% 7.8431%);
+  --font-sans: Inter, system-ui, sans-serif;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(224 71.4% 4.1%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(224 71.4% 4.1%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(213.8 93.9% 57.8%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(217.2 32.6% 17.5%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+  --accent: hsl(142.1 76.2% 36.3%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(213.8 93.9% 57.8%);
+  --warning: hsl(41.8 86.1% 49.4%);
+  --warning-foreground: hsl(0 0% 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-slate-800;
+  }
+}
+
+@layer utilities {
+  .text-slate-50 { color: hsl(var(--slate-50)); }
+  .text-slate-100 { color: hsl(var(--slate-100)); }
+  .text-slate-200 { color: hsl(var(--slate-200)); }
+  .text-slate-300 { color: hsl(var(--slate-300)); }
+  .text-slate-400 { color: hsl(var(--slate-400)); }
+  .text-slate-500 { color: hsl(var(--slate-500)); }
+  .text-slate-600 { color: hsl(var(--slate-600)); }
+  .text-slate-700 { color: hsl(var(--slate-700)); }
+  .text-slate-800 { color: hsl(var(--slate-800)); }
+  .text-slate-900 { color: hsl(var(--slate-900)); }
+  
+  .bg-slate-50 { background-color: hsl(var(--slate-50)); }
+  .bg-slate-100 { background-color: hsl(var(--slate-100)); }
+  .bg-slate-200 { background-color: hsl(var(--slate-200)); }
+  .bg-slate-300 { background-color: hsl(var(--slate-300)); }
+  .bg-slate-400 { background-color: hsl(var(--slate-400)); }
+  .bg-slate-500 { background-color: hsl(var(--slate-500)); }
+  .bg-slate-600 { background-color: hsl(var(--slate-600)); }
+  .bg-slate-700 { background-color: hsl(var(--slate-700)); }
+  .bg-slate-800 { background-color: hsl(var(--slate-800)); }
+  .bg-slate-900 { background-color: hsl(var(--slate-900)); }
+  
+  .border-slate-200 { border-color: hsl(var(--slate-200)); }
+  .border-slate-300 { border-color: hsl(var(--slate-300)); }
+  
+  .hover\:bg-slate-50:hover { background-color: hsl(var(--slate-50)); }
+  .hover\:bg-slate-100:hover { background-color: hsl(var(--slate-100)); }
+  .hover\:text-slate-600:hover { color: hsl(var(--slate-600)); }
+  
+  .text-primary { color: hsl(var(--primary)); }
+  .bg-primary { background-color: hsl(var(--primary)); }
+  .text-accent { color: hsl(var(--accent)); }
+  .bg-accent { background-color: hsl(var(--accent)); }
+  .text-warning { color: hsl(var(--warning)); }
+  .bg-warning { background-color: hsl(var(--warning)); }
+  .text-error { color: hsl(var(--destructive)); }
+  .bg-error { background-color: hsl(var(--destructive)); }
+  
+  .hover\:bg-blue-700:hover { background-color: hsl(213.8 88% 47%); }
+}
