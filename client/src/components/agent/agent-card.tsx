@@ -58,6 +58,18 @@ export default function AgentCard({ agent, tenantId }: AgentCardProps) {
     setLocation(`/playground/${agent.id}`);
   };
 
+  const handleAnalytics = () => {
+    setLocation(`/analytics/${agent.id}`);
+  };
+
+  const handleSettings = () => {
+    setLocation(`/agents/${agent.id}/settings`);
+  };
+
+  const handleDataSources = () => {
+    setLocation(`/agents/${agent.id}/data-sources`);
+  };
+
   return (
     <div 
       className="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow"
@@ -100,7 +112,7 @@ export default function AgentCard({ agent, tenantId }: AgentCardProps) {
         </div>
         
         <div className="space-y-3 mb-4">
-          <div className="flex items-center justify-between text-sm">
+          <div className="flex items-center justify-between text-sm cursor-pointer hover:bg-slate-50 p-2 -m-2 rounded" onClick={handleDataSources}>
             <span className="text-slate-600">Data Sources</span>
             <span className="font-medium">24 documents</span>
           </div>
@@ -158,6 +170,7 @@ export default function AgentCard({ agent, tenantId }: AgentCardProps) {
           <Button 
             variant="outline" 
             size="icon"
+            onClick={handleSettings}
             data-testid={`button-settings-${agent.id}`}
           >
             <Settings className="h-4 w-4" />
@@ -165,6 +178,7 @@ export default function AgentCard({ agent, tenantId }: AgentCardProps) {
           <Button 
             variant="outline" 
             size="icon"
+            onClick={handleAnalytics}
             data-testid={`button-analytics-${agent.id}`}
           >
             <TrendingUp className="h-4 w-4" />

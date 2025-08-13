@@ -42,6 +42,9 @@ export interface IStorage {
   createConversation(conversation: InsertConversation): Promise<Conversation>;
   getConversationsByAgent(agentId: string): Promise<Conversation[]>;
   
+  // Data Source deletion
+  deleteDataSource(id: string): Promise<boolean>;
+  
   // Stats
   getAgentStats(tenantId: string): Promise<AgentStats>;
 }
@@ -299,6 +302,11 @@ export class MemStorage implements IStorage {
     };
     this.dataSources.set(id, updatedDataSource);
     return updatedDataSource;
+  }
+
+  // Data source deletion
+  async deleteDataSource(id: string): Promise<boolean> {
+    return this.dataSources.delete(id);
   }
 
   // Conversation methods

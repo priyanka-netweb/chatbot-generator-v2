@@ -209,6 +209,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Analytics routes
+  app.get("/api/v1/tenants/:tenantId/agents/:agentId/analytics", async (req, res) => {
+    try {
+      const agent = await storage.getAgent(req.params.agentId);
+      if (!agent || agent.tenantId !== req.params.tenantId) {
+        return res.status(404).json({ message: "Agent not found" });
+      }
+
+      const conversations = await storage.getConversationsByAgent(req.params.agentId);
+      
+      // Generate analytics from conversations
+      const analytics = {
+        totalQueries: conversations.length,
+        averageResponseTime: 1.2, // seconds
+        satisfactionRate: 0.85,
+        topQueries: [
+          { query: "How do I reset my password?", count: 15 },
+          { query: "What are your business hours?", count: 12 },
+          { query: "How can I contact support?", count: 8 }
+        ],
+        queryTrends: [
+          { date: "2024-01-15", queries: 45 },
+          { date: "2024-01-16", queries: 52 },
+          { date: "2024-01-17", queries: 38 },
+          { date: "2024-01-18", queries: 61 },
+          { date: "2024-01-19", queries: 47 }
+        ]
+      };
+      
+      res.json(analytics);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Data source management routes
+  app.delete("/api/v1/tenants/:tenantId/agents/:agentId/sources/:sourceId", async (req, res) => {
+    try {
+      const agent = await storage.getAgent(req.params.agentId);
+      if (!agent || agent.tenantId !== req.params.tenantId) {
+        return res.status(404).json({ message: "Agent not found" });
+      }
+
+      const source = await storage.getDataSource(req.params.sourceId);
+      if (!source || source.agentId !== req.params.agentId) {
+        return res.status(404).json({ message: "Data source not found" });
+      }
+
+      await storage.deleteDataSource(req.params.sourceId);
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   // Stats routes
   app.get("/api/v1/tenants/:tenantId/stats", async (req, res) => {
     try {

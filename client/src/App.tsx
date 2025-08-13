@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Playground from "@/pages/playground";
 import CreateAgent from "@/pages/create-agent";
+import Analytics from "@/pages/analytics";
+import DataSources from "@/pages/data-sources";
 
 function Router() {
   return (
@@ -14,6 +16,8 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/create-agent" component={CreateAgent} />
       <Route path="/playground/:agentId" component={Playground} />
+      <Route path="/analytics/:agentId" component={Analytics} />
+      <Route path="/agents/:agentId/data-sources" component={DataSources} />
       <Route component={NotFound} />
     </Switch>
   );
